@@ -1,0 +1,256 @@
+[
+  {
+    "name": "phoenix-prime",
+    "url": "https://www.phoenixprimeservicedapartments.com/",
+    "status": 200,
+    "title": "Serviced apartments in Chennai | Phoenix Prime",
+    "description": "Furnished 2 and 3 BHK serviced apartments in Anna Nagar and T. Nagar, Chennai - genuine apartments with full kitchens, daily housekeeping and published daily and monthly tariffs.",
+    "headings": [
+      "Your own space in Chennai, for as long as you need.",
+      "Opulent Living in the Heart of Metropolitan Chennai",
+      "Neighbourhoods worth staying in",
+      "Furnished, serviced and ready to live in",
+      "Born out of a better way to travel",
+      "What guests say when they leave",
+      "Tell us when, and we’ll tell you what’s free",
+      "EXPLORE"
+    ],
+    "scrollHeight": 8539,
+    "src": "/project-shots/phoenix-prime.jpg"
+  },
+  {
+    "name": "hopscotch",
+    "url": "https://hopscotchsteps.com/",
+    "status": 200,
+    "title": "Hopscotch Steps | Kids' Shoes & Footwear by Perfect Shoe Fabric",
+    "description": "Discover Hopscotch Steps, a footwear brand operated by Perfect Shoe Fabric. Explore shoes, boots and the Steps, Stride and Sprint collections.",
+    "headings": [
+      "Steps to big adventures",
+      "Hopscotch Steps for every step, stride & sprint",
+      "Ready for anything",
+      "Flap in, flap out.\nStep, stride, sprint.",
+      "Our mark, underfoot",
+      "Ready, set, hop!",
+      "Talk to Hopscotch Steps"
+    ],
+    "scrollHeight": 3846,
+    "src": "/project-shots/hopscotch.jpg"
+  },
+  {
+    "name": "shic",
+    "url": "https://shicwebsite.netlify.app/",
+    "status": 200,
+    "title": "Sri Hari Industries | Precision Sheet Metal Parts",
+    "description": "Sri Hari Industries manufactures precision sheet metal stamped parts and sub-assemblies in Chennai, India. Founded in 1982.",
+    "headings": [
+      "Precision sheet metal\nstamped parts.",
+      "Manufacturing in Chennai since 1982.",
+      "Pressing, tooling, welding and inspection.",
+      "Parts across key systems.",
+      "81 presses. 4–300 tonnes.",
+      "Share a part requirement."
+    ],
+    "scrollHeight": 5456,
+    "src": "/project-shots/shic.jpg"
+  },
+  {
+    "name": "wix-shoes",
+    "url": "https://headless-pfygeoggntj-shoes278-1408.wix-site-host.com/",
+    "status": 200,
+    "title": "Hopscotch Steps | Colourful Shoes for Little Adventures",
+    "description": "Explore Hopscotch Steps kids' shoes made for every little adventure. Shop Steps, Stride, and Sprint collections.",
+    "headings": [
+      "Find their next favourite",
+      "Steps to big\nadventures",
+      "One brand, every stride",
+      "Ready for anything",
+      "Little favourites",
+      "Every adventure\nstarts with the right fit.",
+      "A range for every growing\nfoot",
+      "Ready, set,\nhop!"
+    ],
+    "scrollHeight": 4933,
+    "src": "/project-shots/wix-shoes.jpg"
+  },
+  {
+    "name": "hct-amogha-varshini-engineering",
+    "url": "http://127.0.0.1:5200",
+    "status": 200,
+    "title": "Amogha Varshini Engineering — Metal Fabrication",
+    "headings": [
+      "Built in steel.\nEngineered for purpose.",
+      "From individual components to complete structures.",
+      "40 years of working with steel.",
+      "Fabrication for a range of requirements.",
+      "Experience matters when fabrication has to fit the requirement.",
+      "From requirement to completed fabrication.",
+      "40 YEARS.\nONE INDUSTRY.\nA LOT OF STEEL.",
+      "Have a fabrication requirement?"
+    ],
+    "scrollHeight": 7308,
+    "src": "/project-shots/hct-amogha-varshini-engineering.jpg"
+  },
+  {
+    "name": "hct-customer-connect-demo",
+    "url": "http://127.0.0.1:5201",
+    "status": 200,
+    "title": "Customer Connect — Virtual Executive Support",
+    "headings": [
+      "More time for the work that matters.",
+      "Your time shouldn’t disappear into every small task.",
+      "Support for the work behind the work.",
+      "Your team doesn’t have to do everything.",
+      "A simple way to get support.",
+      "Built around busy professionals.",
+      "Focus on what only you can do.",
+      "Your business has enough on your plate."
+    ],
+    "scrollHeight": 7413,
+    "src": "/project-shots/hct-customer-connect-demo.jpg"
+  },
+  {
+    "name": "hct-just-fence",
+    "url": "http://127.0.0.1:5202",
+    "status": 200,
+    "title": "Just Fence — Fencing Solutions",
+    "headings": [
+      "Secure your space.\nDefine your boundary.",
+      "Fencing designed around the property.",
+      "From boundary planning to finished fencing.",
+      "Made for different kinds of boundaries.",
+      "More than a boundary.",
+      "Ready to define your boundary?"
+    ],
+    "scrollHeight": 7527,
+    "src": "/project-shots/hct-just-fence.jpg"
+  },
+  {
+    "name": "hct-life-insurance",
+    "url": "http://127.0.0.1:5203",
+    "status": 200,
+    "title": "LIC OF INDIA — Plan for the life you want to protect",
+    "headings": [
+      "Plan for the life you want to protect.",
+      "Some moments deserve planning long before they arrive.",
+      "Plan Around What Matters.",
+      "Protection for the people who depend on you.",
+      "A calm way to think about it.",
+      "Your plans are about more than today.",
+      "The things most worth planning for.",
+      "Plan today. Protect tomorrow."
+    ],
+    "scrollHeight": 8149,
+    "src": "/project-shots/hct-life-insurance.jpg"
+  },
+  {
+    "name": "hct-mahendara-security",
+    "url": "http://127.0.0.1:5204",
+    "status": 200,
+    "title": "Mahendara Security Force India Pvt. Ltd. — Security Services",
+    "headings": [
+      "Protection that keeps your business moving.",
+      "Security support built around your environment.",
+      "Security for the places people depend on.",
+      "Protection is part of business continuity.",
+      "A clear, considered approach to security.",
+      "Security services across Karnataka.",
+      "Protect what keeps your business moving."
+    ],
+    "scrollHeight": 6759,
+    "src": "/project-shots/hct-mahendara-security.jpg"
+  },
+  {
+    "name": "hct-moola-global",
+    "url": "http://127.0.0.1:5205",
+    "status": 200,
+    "title": "Moola Global — Non-IT Recruitment",
+    "headings": [
+      "PEOPLE\nFOR THE WORK\nTHAT MOVES\nINDUSTRY.",
+      "RECRUITMENT WITH THE WORK IN MIND.",
+      "THE RIGHT FIT STARTS WITH UNDERSTANDING THE ROLE.",
+      "THE WORLD OF NON-IT WORK.",
+      "A CLEARER PATH FROM REQUIREMENT TO PEOPLE.",
+      "LOOKING FOR THE RIGHT PEOPLE?",
+      "LET'S TALK ABOUT YOUR REQUIREMENT."
+    ],
+    "scrollHeight": 6430,
+    "src": "/project-shots/hct-moola-global.jpg"
+  },
+  {
+    "name": "hct-premier-corporation",
+    "url": "http://127.0.0.1:5206",
+    "status": 200,
+    "title": "Premier Corporation | Premium Houseware & HORECA",
+    "headings": [
+      "TABLEWARE\nFOR SPACES\nTHAT\nMATTER.",
+      "BUILT AROUND\nTHE WAY PEOPLE\nLIVE, DINE AND\nGATHER.",
+      "MADE FOR\nHOSPITALITY.",
+      "WHAT WE SUPPLY",
+      "A CONSIDERED WAY OF SUPPLYING.",
+      "GOOD DESIGN BELONGS AT THE TABLE.",
+      "LET'S TALK\nABOUT WHAT\nYOU NEED."
+    ],
+    "scrollHeight": 8680,
+    "src": "/project-shots/hct-premier-corporation.jpg"
+  },
+  {
+    "name": "hct-raymond-demo",
+    "url": "http://127.0.0.1:5207",
+    "status": 200,
+    "title": "The Raymond Shop — Menswear, Fabrics & Tailoring",
+    "headings": [
+      "Defined by the way you dress.",
+      "The Collection",
+      "Made to fit. Made to last.",
+      "The Fabric Makes the Difference",
+      "An Experience Built Around Menswear",
+      "The Full Wardrobe",
+      "Refine Your Everyday."
+    ],
+    "scrollHeight": 7399,
+    "src": "/project-shots/hct-raymond-demo.jpg"
+  },
+  {
+    "name": "hct-sr-corporate-services",
+    "url": "http://127.0.0.1:5208",
+    "status": 200,
+    "title": "S.R. Corporate Services — Property Loans",
+    "headings": [
+      "PROPERTY\nFINANCE,\nMADE\nCLEAR.",
+      "Property decisions require clarity.",
+      "A clear path, from requirement to next step.",
+      "A working method, not a promise.",
+      "Let’s clarify your property financing requirement."
+    ],
+    "scrollHeight": 5609,
+    "src": "/project-shots/hct-sr-corporate-services.jpg"
+  },
+  {
+    "name": "hct-vijay-vidyuth-udyog",
+    "url": "http://127.0.0.1:5209",
+    "status": 200,
+    "title": "Vijay Vidyuth Udyog — Distribution Transformer Manufacturer, Karnataka",
+    "headings": [
+      "Powering infrastructure.\nBuilt for reliability.",
+      "Built around dependable power.",
+      "Distribution transformers\nbuilt for the application.",
+      "Power infrastructure for\ndifferent environments.",
+      "Serving the infrastructure\nbehind Karnataka.",
+      "From specification\nto dependable supply.",
+      "Need a transformer\nfor your project?"
+    ],
+    "scrollHeight": 7679,
+    "src": "/project-shots/hct-vijay-vidyuth-udyog.jpg"
+  },
+  {
+    "name": "vk-medical-centre",
+    "url": null,
+    "status": null,
+    "title": "VK Medical Centre — Referral-wise Revenue Dashboard",
+    "description": "A referral-wise revenue view with chart and case summary.",
+    "headings": [],
+    "scrollHeight": null,
+    "src": "/project-shots/vk-medical-centre.jpg",
+    "imageSource": "user-supplied screenshot"
+  }
+]

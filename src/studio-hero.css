@@ -1,0 +1,199 @@
+.studioHero {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  overflow: clip;
+  background: #efefed;
+  color: #151918;
+}
+
+.studioPage .studioTitleRow {
+  --stamp-size: .68em;
+  position: absolute;
+  inset: 50% 0 auto;
+  translate: 0 -50%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .035em;
+  margin: 0;
+  font-size: clamp(34px, min(10.7vw, 18.7svh), 176px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.065em;
+  white-space: pre;
+}
+
+.studioStampRow { display: none; }
+.studioTitleClip { display: block; flex: 0 0 auto; overflow: clip; }
+.studioTypedTitle { display: block; width: max-content; }
+.studioHeroAnimated .studioStampRow {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.studioStampRow > * {
+  flex: 0 0 auto;
+  width: var(--stamp-size);
+  height: .65em;
+  margin-right: .05em;
+}
+.studioPlaneFlight {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  left: 28%;
+  top: 50%;
+  width: clamp(25px, 5.6vw, 88px);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.studioHeroAnimated .studioPlaneFlight { display: block; }
+
+.studioStamp {
+  position: relative;
+  color: #10161c;
+}
+.studioStamp i, .studioStamp b {
+  position: absolute;
+  display: block;
+  border: .027em solid currentColor;
+  box-sizing: border-box;
+}
+.studioStamp i {
+  inset: 14% 9% 15%;
+  border-radius: .09em;
+  background: #fcfcfc;
+  box-shadow: -.055em .055em 0 currentColor;
+}
+.studioStamp b { background: #4eb8f7; }
+.studioStamp--camera b {
+  width: .29em;
+  aspect-ratio: 1;
+  left: 32%;
+  top: 25%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 62% 35%, white 8%, #10161c 11% 37%, #4eb8f7 40%);
+}
+.studioStamp--pointer i {
+  inset: 8% 14% 9% 17%;
+  clip-path: polygon(4% 0, 100% 53%, 61% 58%, 78% 88%, 52% 100%, 35% 69%, 15% 94%);
+  background: #10161c;
+  rotate: -12deg;
+}
+.studioStamp--pointer b {
+  inset: 17% 24% 20% 27%;
+  clip-path: polygon(0 0, 100% 46%, 49% 57%, 66% 94%, 48% 100%, 32% 63%, 9% 84%);
+  border: 0;
+  rotate: -12deg;
+}
+.studioStamp--phone i { inset: 4% 23%; rotate: -10deg; }
+.studioStamp--phone b { inset: 17% 31% 27%; border-radius: .035em; rotate: -10deg; }
+.studioStamp--window i { inset: 5% 13%; background: #10161c; }
+.studioStamp--window b {
+  inset: 25% 23% auto;
+  height: 18%;
+  border: 0;
+  border-radius: .018em;
+  box-shadow: 0 .16em 0 #f6f7f8;
+}
+.studioStamp--screen b { inset: 22% 19% 28%; border-radius: .035em; }
+.studioStamp--screen::after {
+  content: '';
+  position: absolute;
+  inset: auto 5% 2%;
+  height: 15%;
+  background: #10161c;
+  border-radius: .05em;
+}
+.studioStamp--eye i { inset: 21% 5%; border-radius: 68% 50%; rotate: -8deg; box-shadow: none; }
+.studioStamp--eye b { inset: 28% 29%; border-radius: 50%; box-shadow: inset 0 0 0 .075em #4eb8f7; background: #10161c; }
+.studioStamp--radio i { inset: 20% 7% 14%; rotate: 8deg; }
+.studioStamp--radio b {
+  top: 34%;
+  left: 22%;
+  width: .17em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: .23em .03em 0 -.02em #4eb8f7;
+}
+
+.studioFan { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.studioFanCard {
+  position: absolute;
+  left: var(--card-x);
+  top: var(--card-y);
+  width: min(18.6%, 38svh);
+  height: min(26vw, 48svh);
+  translate: -50% -50%;
+  transform: rotate(var(--card-angle));
+}
+.studioPanelArtwork {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(4px, .7vw, 12px);
+  background: var(--card-color);
+  box-shadow: 0 2px 5px #171d1626;
+}
+.studioPanelArtwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-view-box: var(--card-crop, none);
+}
+
+.studioConceptCopy {
+  position: absolute;
+  z-index: 3;
+  top: 36%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(53%, 780px);
+  text-align: center;
+}
+.studioHeroAnimated .studioConceptCopy { visibility: hidden; }
+.studioPage .studioConceptCopy h2 {
+  font-size: clamp(23px, min(4vw, 7.5svh), 60px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.03;
+}
+.studioConceptCopy h2 span { color: #595d5a; }
+.studioConceptMark .studioStamp {
+  display: inline-block;
+  width: .67em;
+  height: .72em;
+  vertical-align: -.03em;
+  color: #10161c;
+}
+.studioConceptCopy p {
+  margin: .95em auto;
+  color: #555955;
+  font-size: clamp(11px, 1.15vw, 16px);
+}
+.studioConceptCopy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+  padding: .85em 1.1em;
+  border-radius: 4px;
+  background: #171a17;
+  color: #fff;
+  font-size: clamp(10px, 1.15vw, 14px);
+}
+.studioConceptCopy a:focus-visible { outline: 2px solid #2478ac; outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .studioPage .studioTitleRow { font-size: clamp(27px, 9.85vw, 65px); }
+  .studioFanCard { width: 24%; height: min(46vw, 34svh); }
+  .studioConceptCopy { width: min(70%, 400px); top: 34%; }
+  .studioPage .studioConceptCopy h2 { font-size: clamp(20px, 5.35vw, 36px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studioPage .studioTitleRow { top: 34%; }
+  .studioConceptCopy { top: 46%; }
+}

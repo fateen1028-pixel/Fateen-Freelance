@@ -1,0 +1,58 @@
+{
+  "process": [
+    {
+      "title": "01\nDISCOVER THE BRIEF",
+      "body": "We start with your business, audience, goals and constraints. That gives the project a clear purpose before visual or technical decisions are made."
+    },
+    {
+      "title": "02\nPLAN THE EXPERIENCE",
+      "body": "We shape the sitemap, content and key user journeys together, so the site is easy to understand and simple to navigate."
+    },
+    {
+      "title": "03\nDESIGN THE SYSTEM",
+      "body": "I develop the visual direction, page layouts and interaction details around your brand and the needs of your customers."
+    },
+    {
+      "title": "04\nBUILD AND REFINE",
+      "body": "The approved design becomes a responsive website. We review it across screen sizes, refine the details and prepare it for launch."
+    },
+    {
+      "title": "05\nLAUNCH WITH CONFIDENCE",
+      "body": "Before launch, we check the routes, content, forms and essential browser behavior together. The final scope and handover are agreed at the start."
+    }
+  ],
+  "faq": [
+    {
+      "title": "WHAT KIND OF PROJECTS DO YOU TAKE ON?",
+      "body": "I design and build websites and digital experiences for businesses across commerce, professional services, industry and healthcare."
+    },
+    {
+      "title": "DO YOU HANDLE BOTH DESIGN AND DEVELOPMENT?",
+      "body": "Yes. I can take a project from content structure and visual design through responsive front-end development and launch."
+    },
+    {
+      "title": "WILL MY WEBSITE WORK ON MOBILE?",
+      "body": "Responsive behavior is part of the design and build. Layouts and interactions are considered for phone, tablet and desktop screens."
+    },
+    {
+      "title": "HOW LONG DOES A WEBSITE TAKE?",
+      "body": "Timing depends on the number of pages, functionality and how ready the content is. I’ll outline milestones once the scope is clear."
+    },
+    {
+      "title": "CAN YOU WORK WITH MY EXISTING BRAND?",
+      "body": "Yes. Existing brand assets and guidelines can inform the website. If you need a new visual direction, we can define that as part of the project scope."
+    },
+    {
+      "title": "WHAT SHOULD I PREPARE BEFORE WE START?",
+      "body": "A description of your business, your main goals and examples you like are a helpful start. Final copy and imagery can be planned as the scope takes shape."
+    },
+    {
+      "title": "HOW IS PROJECT PRICING SET?",
+      "body": "Pricing depends on the agreed scope, page count and functionality. I’ll discuss the requirements with you before preparing a project estimate."
+    },
+    {
+      "title": "HOW DO I GET IN TOUCH?",
+      "body": "Email hello@fateen.dev or call 9025811027 with a short note about your business and what you have in mind."
+    }
+  ]
+}
