@@ -1,0 +1,183 @@
+/* Touch layouts are isolated from the desktop composition. */
+@media (max-width: 991px) {
+  html { scroll-padding-top: 84px; }
+  html body header .menuButton { min-width: 48px; min-height: 44px; font-size: 11px; }
+  html body header nav { padding: 108px 24px 40px; gap: 12px; }
+  html body header nav a { display: flex; align-items: center; min-height: 48px; }
+  body:has(header.menu-open) { overflow: hidden; }
+  .projectsGridWrap { visibility: visible !important; }
+  .listHero { height: auto; min-height: 0; padding-bottom: 28px; }
+  .projectStrip { display: none; }
+  .projectFilterRow .filters button { min-height: 44px; font-size: 12px; }
+  .projectsGridWrap { padding-top: 12px; }
+  .retailHero { min-height: 0; gap: 40px; }
+  .contactPageMain { grid-template-columns: 1fr; gap: 40px; }
+  .contactDetails { max-width: none; }
+  .newsHero { height: auto; padding: 110px 20px 40px; justify-content: flex-start; }
+  .newsHero h1 { font-size: 36px; line-height: 1.1; }
+  .newsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 20px 90px; gap: 40px 20px; }
+  .studioFanCard { left: var(--mobile-card-x); top: var(--mobile-card-y); width: min(24%, 18svh); height: min(34vw, 18svh); transform: rotate(var(--mobile-card-angle)); }
+  .studioConceptCopy { top: 38%; width: 86%; max-width: 450px; }
+  .horizontalTrack .detailText { width: 100%; }
+  .horizontalTrack .gallery .media { width: 100%; }
+  .footerMain { grid-template-columns: 1fr; gap: 44px; }
+  .footerColumns { max-width: 520px; }
+}
+
+@media (max-width: 767px) {
+  .bookScene { height: 400svh !important; }
+  .bookSticky { height: 100svh; }
+  .homeIntro { width: 100%; padding: 100px 22px 110px; justify-content: center; }
+  .homeIntroLabel { font-size: 9px; letter-spacing: .09em; }
+  .homeIntro h1 { font-size: clamp(36px, 10.2vw, 58px); line-height: 1.04; margin: 22px 0; }
+  .homeIntro > p { max-width: 340px; font-size: 15px; line-height: 1.6; }
+  .homeActions { gap: 12px 20px; margin-top: 26px; }
+  .homePrimary, .homeSecondary { min-height: 46px; font-size: 10px; }
+  .homePrimary { padding: 15px 16px; gap: 24px; }
+  .homeVisualColumn .bookShade { background: linear-gradient(90deg, #0c0f0dd9, #0c0f0d66), linear-gradient(0deg, #0c0f0d66, transparent 60%); }
+  .bookPage img { object-position: center top; }
+  .homeFrameCaption { left: 22px; right: 22px; bottom: 55px; font-size: 9px; min-width: 0; }
+  .homeAfter { padding: 65px 20px 95px; }
+  .homeAfterHeader { font-size: 9px; gap: 16px; }
+  .homeAfterGrid { grid-template-columns: 1fr; gap: 28px; padding: 44px 0 50px; }
+  .homeAfterGrid h2 { font-size: clamp(34px, 9vw, 50px); }
+  .homeAfterGrid p { font-size: 15px; }
+  .homeAfterGrid a { min-height: 44px; display: inline-flex; align-items: center; }
+  .homeServices { grid-template-columns: 1fr; gap: 26px; }
+
+  .listHero { height: auto; min-height: 0; padding: 100px 20px 24px; }
+  .projectHeroTop { font-size: 8px; gap: 16px; }
+  .projectHeroTop span:last-child { text-align: right; }
+  .projectHeroIntro { grid-template-columns: 1fr; margin-top: 32px; gap: 24px; }
+  .projectHeroIntro h1 { font-size: clamp(60px, 16vw, 100px); }
+  .projectHeroIntro p { font-size: 15px; line-height: 1.6; max-width: 370px; margin-bottom: 12px; }
+  .projectFilterRow { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 26px; }
+  .projectFilterRow .filters { max-width: 100%; justify-content: flex-start; margin: 0; padding: 0; gap: 0 20px; }
+  .projectFilterRow .filters button { min-height: 44px; font-size: 12px; }
+  .projectStrip { display: none; }
+  .projectsGridWrap { padding: 8px 20px 100px; }
+  .projectsGridWrap .grid { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+  .projectsGridWrap .projectCard:first-child { grid-column: auto; }
+  .projectsGridWrap .projectCard:first-child .projectVisual,
+  .projectsGridWrap .projectCard:first-child .media { aspect-ratio: 1.44; }
+  .projectCaption strong { font-size: 27px; }
+  .projectCaption small { font-size: 9px; line-height: 1.6; }
+  .projectCaption p { font-size: 14px; line-height: 1.6; }
+
+  .studioHero { height: 88svh; min-height: 580px; }
+  .studioPage .studioTitleRow { top: 43%; font-size: clamp(30px, 9.85vw, 65px); }
+  .studioPlaneFlight { top: 43%; }
+  .studioConceptCopy { width: 86%; max-width: 450px; top: 38%; }
+  .studioPage .studioConceptCopy h2 { font-size: clamp(25px, 6.4vw, 40px); line-height: 1.1; }
+  .studioConceptCopy p { font-size: 14px; line-height: 1.5; }
+  .studioConceptCopy a { min-height: 44px; font-size: 12px; }
+  .studioIntro, .studioDisciplines, .studioWork { padding: 65px 20px 80px; }
+  .studioSectionTop { font-size: 9px; line-height: 1.5; }
+  .studioSectionTop span:last-child { text-align: right; max-width: 48%; }
+  .studioIntroGrid { grid-template-columns: 1fr; gap: 25px; padding-top: 40px; }
+  .studioIntroText { grid-template-columns: 1fr; gap: 20px; margin-top: 26px; }
+  .studioIntroText p, .studioRow p, .studioWorkGrid p { font-size: 15px; line-height: 1.65; }
+  .studioDisciplineHead { display: block; padding: 45px 0 35px; }
+  .studioDisciplineHead p { margin-top: 24px; }
+  .studioRow { grid-template-columns: 24px minmax(0,1fr) 22px; padding: 25px 0; gap: 12px; }
+  .studioRow h3 { font-size: clamp(25px,7.2vw,36px); }
+  .studioRow p { grid-column: 2; grid-row: 2; }
+  .studioRow > span:last-child { grid-column: 3; grid-row: 1; }
+  .studioWorkGrid { grid-template-columns: 1fr; padding-top: 45px; gap: 32px; }
+  .studioWorkGrid > div > a { min-height: 44px; }
+
+  .retailHero { min-height: 0; padding: 100px 0 0; gap: 30px; }
+  .processHeroCopy { padding: 0 20px; }
+  .processHeroKicker { font-size: 8px; letter-spacing: .08em; }
+  .processHeroCopy .retailHeroTitle { font-size: clamp(36px, 9.5vw, 64px); line-height: 1.05; margin: 24px 0 18px; }
+  .processHeroDescription { font-size: 15px; line-height: 1.6; }
+  .processHeroLink { min-height: 46px; }
+  .processHeroGallery { display: flex; justify-content: flex-start; align-items: end; gap: 12px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .processHeroGallery::-webkit-scrollbar { display: none; }
+  .processHeroCard, .processHeroCard:first-child, .processHeroCard:last-child,
+  .processHeroCard:nth-child(2), .processHeroCard:nth-child(4) { flex: 0 0 43vw; height: 60vw; max-height: 320px; scroll-snap-align: start; }
+  .processHeroCard > span { font-size: 21px; }
+  .retailStatement, .retailOfferings { padding: 65px 20px 75px; }
+  .retailSectionLabel { font-size: 9px; line-height: 1.5; }
+  .retailSectionLabel span:last-child { text-align: right; }
+  .retailStatementGrid { grid-template-columns: 1fr; gap: 28px; padding: 45px 0 0; }
+  .retailAsterisk { font-size: 58px; }
+  .retailStatement h2, .retailOfferHeading h2 { font-size: clamp(36px, 9.7vw, 58px); }
+  .retailStatement p { font-size: 16px; margin-top: 24px; }
+  .retailOfferHeading { display: block; padding: 45px 0 32px; }
+  .retailOfferHeading p { margin-top: 22px; }
+  .retailPanel, .retailPanel:nth-of-type(even) { display: flex; flex-direction: column; min-height: 0; padding: 20px 0 45px; gap: 26px; }
+  .retailPanel:nth-of-type(even) .retailPanelImage { order: 0; }
+  .retailPanelImage { height: 85vw; min-height: 260px; max-height: 480px; }
+  .retailPanelCopy h3 { font-size: 36px; margin: 20px 0 16px; }
+  .retailPanelCopy a { min-height: 44px; margin-top: 20px; }
+
+  .contactPage { min-height: 100svh; padding: 100px 20px 35px; }
+  .contactPageMain { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 55px; }
+  .contactPage h1 { font-size: clamp(46px, 13vw, 80px); }
+  .contactLead { font-size: 15px; line-height: 1.65; }
+  .contactDetails { max-width: none; gap: 22px; }
+  .contactDetails > div { gap: 4px; }
+  .contactDetails a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+
+  .newsHero { height: auto; min-height: 0; padding: 110px 20px 38px; justify-content: flex-start; }
+  .newsHero h1 { font-size: clamp(32px,9vw,50px); line-height: 1.1; letter-spacing: -.04em; }
+  .newsGrid { grid-template-columns: minmax(0,1fr); gap: 38px; padding: 0 20px 90px; }
+  .newsGrid .media { aspect-ratio: 1.4; min-height: 0; }
+  .newsGrid small { font-size: 9px; }
+  .newsGrid h2 { font-size: 24px; line-height: 1.2; }
+  .newsGrid a > span { font-size: 12px; display: inline-flex; align-items: center; min-height: 44px; }
+  main > article { padding: 100px 20px 80px; }
+  .articleCover { height: 65vw; min-height: 240px; max-height: 440px; margin-bottom: 30px; }
+  .articleHeading { display: block; }
+  .articleHeading h1 { font-size: 32px; line-height: 1.12; margin-top: 16px; overflow-wrap: anywhere; }
+  .articleBody { margin: 35px 0; max-width: none; font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
+  main > article > a { min-height: 44px; display: inline-flex; align-items: center; }
+
+  .horizontalTrack .detailTitle { height: auto; min-height: 0; padding: 110px 20px 35px; }
+  .horizontalTrack .detailHero h1 { position: static; font-size: clamp(38px,12vw,64px); line-height: 1.04; overflow-wrap: anywhere; }
+  .horizontalTrack .detailHero > .media { height: 75vw; min-height: 260px; max-height: 440px; }
+  .horizontalTrack .detailText { width: 100%; height: auto; min-height: 0; padding: 40px 20px; grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .detailText p { font-size: 18px; line-height: 1.55; overflow-wrap: anywhere; }
+  .horizontalTrack .gallery { grid-template-columns: minmax(0,1fr); padding: 0 20px; gap: 12px; }
+  .horizontalTrack .gallery .media { width: 100%; height: 80vw; max-height: 480px; grid-column: auto; }
+  .horizontalTrack .detailEnd { width: 100%; height: auto; min-height: 200px; padding: 50px 20px; }
+  .detailEnd p, .detailEnd a { font-size: 28px; line-height: 1.2; }
+  .horizontalScene + .more { padding: 30px 20px 80px; }
+
+  .generalHero { min-height: 0; height: auto; align-items: flex-start; text-align: left; padding: 112px 20px 40px; }
+  .generalHero > span { font-size: 11px; line-height: 1.5; margin-bottom: 16px; }
+  .generalHero h1 { font-size: 40px; line-height: 1.1; overflow-wrap: anywhere; }
+  .generalBody { padding: 0 20px 90px; max-width: 100%; }
+  .generalBody p { font-size: 16px; line-height: 1.7; margin-bottom: 24px; overflow-wrap: anywhere; }
+
+  .siteFooter { padding: 48px 20px 24px; }
+  .footerTop { font-size: 9px; line-height: 1.6; }
+  .footerMain { padding: 42px 0 50px; gap: 35px; }
+  .footerIntro h2 { font-size: clamp(37px,10.4vw,65px); line-height: 1.05; }
+  .footerIntro p { font-size: 15px; margin-top: 22px; }
+  .footerCta { min-height: 44px; margin-top: 20px; }
+  .footerColumns { grid-template-columns: 1fr 1.25fr; gap: 20px; padding-top: 0; }
+  .footerColumn { gap: 0; font-size: 14px; }
+  .footerColumn a { min-height: 44px; display: inline-flex; align-items: center; }
+  .footerLabel { font-size: 9px; margin-bottom: 12px; }
+  .footerBase { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .footerMeta { font-size: 9px; gap: 12px; align-items: center; line-height: 1.5; }
+  .footerMeta a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+@media (max-width: 991px) and (max-height: 550px) and (orientation: landscape) {
+  .homeIntro { padding: 80px 24px 55px; width: 78%; }
+  .homeIntro h1 { font-size: 32px; margin: 10px 0; }
+  .homeIntro > p { font-size: 13px; line-height: 1.4; max-width: 440px; }
+  .homeActions { margin-top: 12px; }
+  .homeFrameCaption { left: auto; right: 20px; bottom: 45px; }
+  .studioHero { min-height: 470px; }
+  html body header nav { padding-top: 72px; gap: 0; }
+  html body header nav a { min-height: 42px; font-size: 23px; }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .studioPage .studioTitleRow { top: 30%; }
+  .studioConceptCopy { top: 43%; }
+}

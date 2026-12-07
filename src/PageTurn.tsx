@@ -29,14 +29,15 @@ export default function PageTurn({image, progress}: {image:string; progress:numb
       const img=imageRef.current;
       const bounds=canvas.getBoundingClientRect();
       if(!img||!bounds.width||!bounds.height)return;
-      const dpr=Math.min(window.devicePixelRatio||1,2);
+      const phone=window.matchMedia('(max-width:767px)').matches;
+      const dpr=Math.min(window.devicePixelRatio||1,phone?1.5:2);
       const w=bounds.width,h=bounds.height;
       if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
         canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
       }
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
       const p=progressRef.current;
-      const cols=30,rows=18,camera=w*1.8;
+      const cols=phone?18:30,rows=phone?12:18,camera=w*1.8;
       const coverScale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
       const sourceW=w/coverScale,sourceH=h/coverScale;
       const sourceX=(img.naturalWidth-sourceW)/2;

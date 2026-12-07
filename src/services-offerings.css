@@ -730,3 +730,32 @@
     animation: none;
   }
 }
+
+@media (max-width: 850px) {
+  .svc-page .svc-index { margin-top: 24px; gap: 8px 24px; }
+  .svc-page .svc-index a { min-height: 44px; align-items: center; font-size: 11px; }
+  .svc-social, .svc-systems { padding: 56px 20px 68px; scroll-margin-top: 0; }
+  .svc-social-grid, .svc-system-grid { gap: 32px; margin-top: 32px; }
+  .svc-page .svc-social-copy > p, .svc-page .svc-system-description > p, .svc-page .svc-automation-copy > p { font-size: 15px; line-height: 1.65; margin-top: 22px; }
+  .svc-social-copy h2, .svc-system-heading h2 { font-size: clamp(36px,8.8vw,56px); line-height: 1.06; }
+  .svc-service-list { margin: 22px 0; }
+  .svc-service-list li { font-size: 13px; line-height: 1.6; }
+  .svc-page .svc-text-link { min-height: 46px; font-size: 10px; }
+  .svc-poster-stage { width: calc(100% - 24px); height: auto; aspect-ratio: 1 / 1.12; max-width: 520px; max-height: none; }
+  .svc-concept-caption { font-size: 8px; line-height: 1.5; letter-spacing: .04em; }
+  .svc-system-heading { margin: 36px 0 32px; }
+  .svc-page .svc-system-heading > p { margin-top: 22px; font-size: 15px; }
+  .svc-system-grid { margin-top: 0; }
+  .svc-system-tabs { gap: 8px; margin-bottom: 26px; }
+  .svc-system-tabs button { min-height: 46px; font-size: 13px; }
+  .svc-system-description { min-height: 330px; }
+  .svc-system-description h3 { font-size: 30px; line-height: 1.1; }
+  .svc-dashboard-column > h4 { min-height: 28px; align-items: flex-start; line-height: 1.4; }
+  .svc-dashboard-card > strong { line-height: 1.45; min-height: 2.9em; overflow-wrap: normal; }
+  .svc-dashboard-card > span { align-items: center; line-height: 1.4; }
+  .svc-automation { scroll-margin-top: 0; }
+  .svc-automation-copy { padding: 50px 20px 65px; }
+  .svc-flow-step { gap: 14px; }
+  .svc-flow-step strong { font-size: 14px; line-height: 1.4; }
+  .svc-flow-step p { font-size: 13px; line-height: 1.6; }
+}

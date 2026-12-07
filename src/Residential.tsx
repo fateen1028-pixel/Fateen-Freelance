@@ -105,6 +105,14 @@ export default function Residential() {
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
+      const animateSystem = (compact: boolean) => {
+        gsap.fromTo('.svc-system-visual',
+          {rotationY: compact ? -5 : -13, rotationX: compact ? 3 : 8, y: compact ? 30 : 65, scale: compact ? .97 : .92},
+          {rotationY:0, rotationX:0, y:0, scale:1, ease:'sine.inOut',
+            scrollTrigger:{trigger:compact ? '.svc-system-visual' : '.svc-system-grid', start:compact ? 'top 95%' : 'top 90%', end:compact ? 'top 55%' : 'center 65%', scrub:compact ? .4 : .65, invalidateOnRefresh:true}});
+        gsap.from('.svc-dashboard-card', {y:45, rotationX:-20, opacity:0, stagger:.1, duration:.9, ease:'power3.out',
+          scrollTrigger:{trigger:'.svc-system-visual', start:'top 80%', once:true}});
+      };
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
           ".svc-intro h1 > span",
@@ -148,36 +156,6 @@ export default function Residential() {
           duration: 1.5,
           delay: 0.3,
           ease: "power3.inOut",
-        });
-        gsap.fromTo(
-          ".svc-system-visual",
-          { rotationY: -13, rotationX: 8, y: 65, scale: 0.92 },
-          {
-            rotationY: 0,
-            rotationX: 0,
-            y: 0,
-            scale: 1,
-            ease: "sine.inOut",
-            scrollTrigger: {
-              trigger: ".svc-system-grid",
-              start: "top 90%",
-              end: "center 65%",
-              scrub: 0.65,
-            },
-          },
-        );
-        gsap.from(".svc-dashboard-card", {
-          y: 45,
-          rotationX: -20,
-          opacity: 0,
-          stagger: 0.1,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".svc-system-visual",
-            start: "top 80%",
-            once: true,
-          },
         });
         gsap.fromTo(
           ".svc-automation-photo > img",
@@ -276,6 +254,7 @@ export default function Residential() {
       mm.add(
         "(min-width: 851px) and (prefers-reduced-motion: no-preference)",
         () => {
+          animateSystem(false);
           const social =
             root.current!.querySelector<HTMLElement>(".svc-social")!;
           social.classList.add("svc-social--pinned");
@@ -463,9 +442,10 @@ export default function Residential() {
       mm.add(
         "(max-width: 850px) and (prefers-reduced-motion: no-preference)",
         () => {
+          animateSystem(true);
           gsap.fromTo(
             ".svc-poster--photo",
-            { rotation: -17, xPercent: 15, y: 60 },
+            { rotation: -10, xPercent: 7, y: 32 },
             {
               rotation: -5,
               xPercent: -3,
@@ -481,7 +461,7 @@ export default function Residential() {
           );
           gsap.fromTo(
             ".svc-poster--type",
-            { rotation: 19, xPercent: -15, y: 90 },
+            { rotation: 11, xPercent: -7, y: 44 },
             {
               rotation: 6,
               xPercent: 3,

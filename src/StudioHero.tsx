@@ -18,6 +18,21 @@ const panels = [
   {id:'pink-forms', color:'#b14382', start:[78, 115, 19], around:[41, 9, 15], end:[77, 108, 34], shift:[58, 87, 8]},
 ];
 
+// Phone cards frame the copy above and below, rather than following the
+// desktop orbit beyond the edges of a narrow viewport.
+const mobilePoses = [
+  {start:[26, 80, -14], around:[18, 80, -14], end:[26, 80, -14], shift:[24, 81, -12]},
+  {start:[38, 76, -7], around:[40, 83, 12], end:[38, 76, -7], shift:[35, 77, -6]},
+  {start:[48, 75, 1], around:[72, 25, -12], end:[48, 75, 1], shift:[47, 75, 0]},
+  {start:[58, 77, 9], around:[62, 84, -9], end:[58, 77, 9], shift:[59, 77, 7]},
+  {start:[68, 80, 15], around:[83, 79, 12], end:[68, 80, 15], shift:[70, 80, 12]},
+  {start:[76, 84, 20], around:[28, 24, 12], end:[76, 84, 20], shift:[78, 84, 17]},
+];
+const mobileReturnPaths: Record<string, string> = {
+  'amber-stripes': 'M72,25 C79,28 82,42 80,56 C78,69 65,75 48,75',
+  'pink-forms': 'M28,24 C21,28 17,44 20,60 C25,77 57,84 76,84',
+};
+
 // The upper cards follow the edges of the stage before returning below the copy.
 const returnPaths: Record<string, string> = {
   'amber-stripes': 'M69,15 C82,10 94,5 97,30 C100,55 99,77 87,90 C75,103 35,109 13,109',
@@ -50,10 +65,14 @@ export default function StudioHero() {
     const text = typed.current;
     const motion = gsap.matchMedia(hero);
 
-    motion.add('(prefers-reduced-motion: no-preference)', () => {
+    motion.add({animated:'(prefers-reduced-motion: no-preference)', compact:'(max-width: 991px)'}, context => {
+      if (!context.conditions?.animated) return;
+      const compact = !!context.conditions.compact;
+      const layout = panels.map((panel, index) => compact ? {...panel, ...mobilePoses[index]} : panel);
+      const paths = compact ? mobileReturnPaths : returnPaths;
       const cards = gsap.utils.toArray<HTMLElement>('.studioFanCard', hero);
       const cardImages = cards.map(card => card.firstElementChild);
-      const cardPoses = panels.map(({start:[x, y, rotation]}) => ({x, y, rotation, scale:1}));
+      const cardPoses = layout.map(({start:[x, y, rotation]}) => ({x, y, rotation, scale:1}));
       const symbols = gsap.utils.toArray<HTMLElement>('.studioStampRow > *', hero);
       const titleClip = text.parentElement!;
       const introTime = {seconds:0};
@@ -63,7 +82,7 @@ export default function StudioHero() {
       let stageHeight = hero.clientHeight;
 
       const renderCards = () => cardPoses.forEach(({x, y, rotation, scale}, index) => {
-        const [startX, startY] = panels[index].start;
+        const [startX, startY] = layout[index].start;
         const offsetX = (x - startX) / 100 * stageWidth;
         const offsetY = (y - startY) / 100 * stageHeight;
         cards[index].style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) rotate(${rotation}deg) scale(${scale})`;
@@ -82,6 +101,7 @@ export default function StudioHero() {
       resize.observe(hero);
 
       const entrance = gsap.timeline({defaults:{ease:'none'}});
+      if (hero.clientWidth <= 991) entrance.timeScale(3);
       const setEntranceSpeed = gsap.quickTo(entrance, 'timeScale', {duration:.32, ease:'sine.inOut'});
       gsap.set(symbols, {autoAlpha:0, scale:.62});
       gsap.set(cardImages, {yPercent:116});
@@ -129,21 +149,23 @@ export default function StudioHero() {
         .fromTo('.studioConceptCopy > *', {autoAlpha:0, y:9}, {autoAlpha:1, y:0, stagger:.11, duration:.4}, 1.28)
         .to('.studioConceptCopy', {y:() => -hero.clientHeight * (hero.clientWidth <= 700 ? .1 : .12), duration:1.42, ease:'sine.inOut'}, 2.55)
         .to({}, {duration:.14}, 5.82);
+      // Clear the middle before the upper cards return to the fan.
+      if (compact) scroll.to('.studioConceptCopy', {autoAlpha:0, duration:.3, ease:'sine.inOut'}, 2.54);
 
       cardPoses.forEach((pose, index) => {
-        const {id, around, end, shift} = panels[index];
+        const {id, around, end, shift} = layout[index];
         const spreadAt = index === 2 ? .05 : .18 + index*.024;
         scroll.to(pose, {...position(around, .82), duration:1.72 - spreadAt, ease:'sine.inOut'}, spreadAt);
-        if (returnPaths[id]) {
+        if (paths[id]) {
           scroll.to(pose, {
-            motionPath:{path:returnPaths[id]},
+            motionPath:{path:paths[id]},
             rotation:end[2], scale:1, duration:1.61, ease:'sine.inOut',
           }, 2.54);
         } else {
           scroll.to(pose, {...position(end), duration:1.54, ease:'sine.inOut'}, 2.57 + index*.024);
         }
         const shiftPosition = position(shift);
-        if (id === 'amber-stripes') {
+        if (id === 'amber-stripes' && !compact) {
           scroll.to(pose, {
             motionPath:{path:amberWrapPath}, rotation:shiftPosition.rotation, duration:1.23, ease:'sine.inOut',
           }, 4.59);
@@ -175,8 +197,9 @@ export default function StudioHero() {
     </h1>
     <Plane className="studioPlaneFlight"/>
     <div className="studioFan" aria-hidden="true">
-      {panels.map(({id, color, crop, start}) => <div key={id} className="studioFanCard" style={{
+      {panels.map(({id, color, crop, start}, index) => <div key={id} className="studioFanCard" style={{
         '--card-color':color, '--card-crop':crop, '--card-x':`${start[0]}%`, '--card-y':`${start[1]}%`, '--card-angle':`${start[2]}deg`,
+        '--mobile-card-x':`${mobilePoses[index].start[0]}%`, '--mobile-card-y':`${mobilePoses[index].start[1]}%`, '--mobile-card-angle':`${mobilePoses[index].start[2]}deg`,
       } as CSSProperties}>
         <div className="studioPanelArtwork"><img src={`/studio-fan/${id}.webp`} alt="" draggable={false}/></div>
       </div>)}
