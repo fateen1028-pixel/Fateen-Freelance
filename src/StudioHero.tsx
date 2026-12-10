@@ -207,7 +207,7 @@ export default function StudioHero() {
     <div className="studioConceptCopy">
       <h2><span>From</span> concept <span className="studioConceptMark" aria-hidden="true"><Stamp name="screen"/></span> <span>to</span> website,<br/>built <span>through</span> a real process.</h2>
       <p>Independent design and development by Fateen.</p>
-      <Link to="/projets">View selected work <span aria-hidden="true">↗</span></Link>
+      <Link to="/projets" aria-label="View selected work">View selected work <span aria-hidden="true">↗</span></Link>
     </div>
   </section>;
 }

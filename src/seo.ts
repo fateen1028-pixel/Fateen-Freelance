@@ -13,7 +13,7 @@ export type SeoRoute = {
 
 const routeMap = new Map<string, SeoRoute>(routes.map((route) => [route.path, route]));
 const pageMap = new Map(pages.map((page) => [page.path, page]));
-const siteUrl = (import.meta.env.VITE_SITE_URL || "https://fateen.dev").replace(/\/$/, "");
+const siteUrl = (import.meta.env.VITE_SITE_URL || "https://freelance.fateen.dev").replace(/\/$/, "");
 const defaultImage = "/og-fateen.jpg";
 
 function normalisePath(path: string) {
@@ -181,7 +181,7 @@ function getStructuredData(route: SeoRoute, canonical: string) {
 
 export function applySeo(pathname: string) {
   const route = getSeoRoute(pathname);
-  const canonical = `${siteUrl}${route.path}`;
+  const canonical = `${siteUrl}${route.path === "/" ? "/" : `${route.path}/`}`;
   const image = `${siteUrl}${route.image}`;
   const robots = route.indexable
     ? "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"

@@ -6,7 +6,7 @@ import { loadEnv } from "vite";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const env = loadEnv("production", root, "VITE_");
-const siteUrl = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || "https://fateen.dev").replace(/\/$/, "");
+const siteUrl = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || "https://freelance.fateen.dev").replace(/\/$/, "");
 const baseHtml = await readFile(path.join(dist, "index.html"), "utf8");
 const routes = JSON.parse(await readFile(path.join(root, "seo-routes.json"), "utf8"));
 const pages = JSON.parse(await readFile(path.join(root, "src", "content.json"), "utf8"));
@@ -39,8 +39,83 @@ function resolveRoute(routePath) {
   return { path: routePath, title: "Page not found | Fateen", description: "The page you requested could not be found.", image: "/og-fateen.jpg", indexable: false };
 }
 
+function structuredDataFor(route, canonical) {
+  if (!route.indexable) return "";
+
+  const personId = `${siteUrl}/#fateen`;
+  const pageType = route.pageType === "studio"
+    ? "AboutPage"
+    : route.pageType === "projects"
+      ? "CollectionPage"
+      : route.pageType === "contact"
+        ? "ContactPage"
+        : "WebPage";
+  const graph = [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: "Fateen",
+      url: siteUrl,
+      jobTitle: "Independent web designer and developer",
+      email: "hello@fateen.dev",
+      telephone: "+919025811027",
+      knowsAbout: [
+        "Website design",
+        "Frontend development",
+        "Instagram posters and ads",
+        "Customer relationship management systems",
+        "Content management systems",
+        "Enterprise resource planning systems",
+        "Business process automation",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Fateen",
+      inLanguage: "en-IN",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": pageType,
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: route.title,
+      description: route.description,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": personId },
+      primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}${route.image}` },
+    },
+  ];
+
+  if (route.pageType === "services") {
+    graph.push({
+      "@type": "Service",
+      "@id": `${canonical}#service`,
+      name: "Digital design and business systems",
+      description: route.description,
+      provider: { "@id": personId },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Digital services",
+        itemListElement: [
+          "Website design and development",
+          "Instagram posters and ads",
+          "CRM, CMS and ERP setup",
+          "Business process automation",
+        ].map((name) => ({ "@type": "Service", name, provider: { "@id": personId } })),
+      },
+    });
+  }
+
+  // Escape '<' so route copy cannot terminate the JSON-LD script element.
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+}
+
 function withMetadata(html, route) {
-  const canonical = `${siteUrl}${route.path}`;
+  const canonical = `${siteUrl}${route.path === "/" ? "/" : `${route.path}/`}`;
   const image = `${siteUrl}${route.image}`;
   const robots = route.indexable
     ? "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
@@ -83,6 +158,11 @@ function withMetadata(html, route) {
     const pattern = new RegExp(`<meta\\s+${attribute}="${escapedAttr}"[^>]*>`, "i");
     result = pattern.test(result) ? result.replace(pattern, tag) : result.replace("</head>", `    ${tag}\n  </head>`);
   }
+  const schema = structuredDataFor(route, canonical);
+  result = result.replace(/\s*<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "");
+  if (schema) {
+    result = result.replace("</head>", `    <script type="application/ld+json" data-fateen-schema="true">${schema}</script>\n  </head>`);
+  }
   return result;
 }
 
@@ -95,6 +175,6 @@ for (const routePath of allPaths) {
 }
 
 const sitemapRoutes = routes.filter((route) => route.indexable);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map((route) => `  <url><loc>${escapeHtml(`${siteUrl}${route.path}`)}</loc></url>`).join("\n")}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map((route) => `  <url><loc>${escapeHtml(`${siteUrl}${route.path === "/" ? "/" : `${route.path}/`}`)}</loc></url>`).join("\n")}\n</urlset>\n`;
 await writeFile(path.join(dist, "sitemap.xml"), sitemap);
 await writeFile(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);

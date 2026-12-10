@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {portfolioProjects, type PortfolioProject} from './portfolioProjects';
+import {responsiveImageSet} from './responsiveImage';
 import './work.css';
 
 const filters = ['All work', 'Commerce', 'Business', 'Industry', 'Finance & care'] as const;
@@ -13,7 +14,7 @@ function ProjectCard({project, index, featured, onView}: {
 }) {
   return <article className={'workCard' + (featured ? ' workCard--featured' : '')}>
     <button className={'workShot' + (project.imageFit === 'contain' ? ' workShot--contain' : '')} onClick={() => onView(project)} type="button" aria-label={'View a larger screenshot of ' + project.name}>
-      <img src={project.image} alt={project.imageAlt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+      <img src={project.image} srcSet={responsiveImageSet(project.image)} sizes="(max-width: 767px) 100vw, 50vw" alt={project.imageAlt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
       <span className="workShotAction">VIEW SCREEN ↗</span>
     </button>
     <div className="workCardInfo">
@@ -24,7 +25,7 @@ function ProjectCard({project, index, featured, onView}: {
       </div>
       {project.href
         ? <a className="workVisit" href={project.href} target="_blank" rel="noreferrer">{project.linkLabel} <span>↗</span></a>
-        : <span className="workVisit workVisit--static">{project.linkLabel}</span>}
+        : project.linkLabel && <span className="workVisit workVisit--static">{project.linkLabel}</span>}
     </div>
   </article>;
 }
@@ -84,7 +85,7 @@ export default function WorkPage() {
     <dialog className="workViewer" ref={dialogRef} onClose={() => setSelected(null)} onClick={event => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}>
       {selected && <div className="workViewerInner">
         <div className="workViewerBar"><span>{selected.name} — {selected.type}</span><button type="button" onClick={() => dialogRef.current?.close()} aria-label="Close screenshot">CLOSE ×</button></div>
-        <img src={selected.image} alt={selected.imageAlt} />
+        <img src={selected.image} srcSet={responsiveImageSet(selected.image)} sizes="100vw" alt={selected.imageAlt} />
         {selected.href && <a href={selected.href} target="_blank" rel="noreferrer">{selected.linkLabel} ↗</a>}
       </div>}
     </dialog>

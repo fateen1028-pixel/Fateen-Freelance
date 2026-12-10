@@ -66,8 +66,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'An industrial landing page shaped around fabrication experience and real workshop imagery.',
     image: '/project-shots/hct-amogha-varshini-engineering.jpg',
     imageAlt: 'Amogha Varshini Engineering website with a dark steel fabrication hero and workshop photography.',
-    href: 'http://127.0.0.1:5200/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'customer-connect',
@@ -77,8 +75,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'A warm, service-led presentation for virtual executive support.',
     image: '/project-shots/hct-customer-connect-demo.jpg',
     imageAlt: 'Customer Connect website with an executive support introduction and an office image.',
-    href: 'http://127.0.0.1:5201/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'just-fence',
@@ -88,8 +84,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'A practical guide to fencing options, applications and project enquiries.',
     image: '/project-shots/hct-just-fence.jpg',
     imageAlt: 'Just Fence website presenting residential fencing options alongside timber and metal fence photographs.',
-    href: 'http://127.0.0.1:5202/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'life-insurance',
@@ -99,8 +93,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'A calm introduction to life cover and the plans people make for their families.',
     image: '/project-shots/hct-life-insurance.jpg',
     imageAlt: 'Life insurance website with a family photograph and a message about protecting loved ones.',
-    href: 'http://127.0.0.1:5203/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'mahendara-security',
@@ -110,8 +102,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'A confident presentation of security services for workplaces and public spaces.',
     image: '/project-shots/hct-mahendara-security.jpg',
     imageAlt: 'Mahendara Security Force website with a security professional in a modern building.',
-    href: 'http://127.0.0.1:5204/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'moola-global',
@@ -121,8 +111,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'An editorial introduction to recruitment for the people who move industry.',
     image: '/project-shots/hct-moola-global.jpg',
     imageAlt: 'Moola Global recruitment website with a typographic statement and industrial workforce photography.',
-    href: 'http://127.0.0.1:5205/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'premier-corporation',
@@ -132,8 +120,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'A product-led catalogue introduction for tabletop and hospitality supply.',
     image: '/project-shots/hct-premier-corporation.jpg',
     imageAlt: 'Premier Corporation website featuring hospitality tableware and a dining scene.',
-    href: 'http://127.0.0.1:5206/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'raymond-shop',
@@ -143,8 +129,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'A fashion-forward menswear introduction focused on fit, fabric and personal style.',
     image: '/project-shots/hct-raymond-demo.jpg',
     imageAlt: 'The Raymond Shop menswear website with a tailored suit portrait and editorial headline.',
-    href: 'http://127.0.0.1:5207/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'sr-corporate-services',
@@ -154,8 +138,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'A structured overview that makes property-finance services easier to understand.',
     image: '/project-shots/hct-sr-corporate-services.jpg',
     imageAlt: 'S.R. Corporate Services website with a bold property-finance headline and building photograph.',
-    href: 'http://127.0.0.1:5208/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'vijay-vidyuth-udyog',
@@ -165,8 +147,6 @@ export const portfolioProjects: PortfolioProject[] = [
     description: 'A manufacturer introduction designed around dependable distribution transformers.',
     image: '/project-shots/hct-vijay-vidyuth-udyog.jpg',
     imageAlt: 'Vijay Vidyuth Udyog transformer manufacturing website with a dark green industrial hero.',
-    href: 'http://127.0.0.1:5209/',
-    linkLabel: 'Open local preview',
   },
   {
     id: 'vk-medical-centre',

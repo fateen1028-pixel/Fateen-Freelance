@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ServiceOfferings from "./ServiceOfferings";
+import {responsiveImageSet} from "./responsiveImage";
 import "./services.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -85,6 +86,8 @@ function DesignStudy({ phone = false }: { phone?: boolean }) {
         <div className="svc-study-photo">
           <img
             src="/project-visuals/tableware.jpg"
+            srcSet={responsiveImageSet("/project-visuals/tableware.jpg")}
+            sizes="(max-width: 767px) 100vw, 40vw"
             alt="A cafe table in an illustrative editorial website"
           />
           <span>

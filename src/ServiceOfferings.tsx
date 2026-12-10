@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import {responsiveImageSet} from "./responsiveImage";
 import "./services-offerings.css";
 
 const previewImages: Record<string, string[]> = {
@@ -135,6 +136,8 @@ export default function ServiceOfferings() {
             <div className="svc-poster svc-poster--photo">
               <img
                 src="/project-visuals/lifestyle.jpg"
+                srcSet={responsiveImageSet("/project-visuals/lifestyle.jpg")}
+                sizes="(max-width: 767px) 45vw, 30vw"
                 alt="An amber drink being poured, used in a poster design concept"
                 loading="lazy"
               />
@@ -164,6 +167,8 @@ export default function ServiceOfferings() {
               <div className="svc-poster-crop">
                 <img
                   src="/project-visuals/studio-detail.jpg"
+                  srcSet={responsiveImageSet("/project-visuals/studio-detail.jpg")}
+                  sizes="(max-width: 767px) 40vw, 25vw"
                   alt="A fountain pen on paper in an editorial social creative"
                   loading="lazy"
                 />
@@ -274,6 +279,8 @@ export default function ServiceOfferings() {
                           {i === 0 && (
                             <img
                               src={`/project-visuals/${previewImages[system.id][columnIndex]}`}
+                              srcSet={responsiveImageSet(`/project-visuals/${previewImages[system.id][columnIndex]}`)}
+                              sizes="(max-width: 767px) 25vw, 12vw"
                               alt=""
                               loading="lazy"
                             />
@@ -301,6 +308,8 @@ export default function ServiceOfferings() {
         <div className="svc-automation-photo">
           <img
             src="/project-visuals/services-collaboration.jpg"
+            srcSet={responsiveImageSet("/project-visuals/services-collaboration.jpg")}
+            sizes="(max-width: 767px) 100vw, 50vw"
             alt="People collaborating around a table"
             loading="lazy"
           />
