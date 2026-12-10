@@ -1,0 +1,58 @@
+[
+  {
+    "path": "/",
+    "title": "Fateen | Freelance Web Designer & Developer",
+    "description": "Independent web design and development for businesses ready to move forward. Websites, social creatives and connected business systems by Fateen.",
+    "image": "/og-fateen.jpg",
+    "indexable": true,
+    "pageType": "home"
+  },
+  {
+    "path": "/projets",
+    "title": "Selected Website Projects | Fateen",
+    "description": "Explore website design and development by Fateen for businesses in hospitality, retail, manufacturing, finance and healthcare.",
+    "image": "/og-fateen.jpg",
+    "indexable": true,
+    "pageType": "projects"
+  },
+  {
+    "path": "/agence",
+    "title": "Independent Digital Studio | Fateen",
+    "description": "Meet Fateen, an independent designer and developer working directly with businesses from the first brief through design, development and launch.",
+    "image": "/og-fateen.jpg",
+    "indexable": true,
+    "pageType": "studio"
+  },
+  {
+    "path": "/conception-residentielle",
+    "title": "Web Design, Instagram Ads & Business Systems | Fateen",
+    "description": "Web design, Instagram posters and ads, CRM, CMS, ERP and business automation, shaped around how your team works. Independent digital services by Fateen.",
+    "image": "/og-fateen.jpg",
+    "indexable": true,
+    "pageType": "services"
+  },
+  {
+    "path": "/retail-food-concept",
+    "title": "Website Design Process | From Brief to Launch | Fateen",
+    "description": "A clear, collaborative process for planning, designing and building a responsive website around your business and the people it serves.",
+    "image": "/og-fateen.jpg",
+    "indexable": true,
+    "pageType": "process"
+  },
+  {
+    "path": "/contact",
+    "title": "Contact Fateen | Website Design & Development",
+    "description": "Tell Fateen about your website, social creative or business systems project. Get in touch at hello@fateen.dev or call 9025811027.",
+    "image": "/og-fateen.jpg",
+    "indexable": true,
+    "pageType": "contact"
+  },
+  {
+    "path": "/mentions-legales",
+    "title": "Legal Notice | Fateen",
+    "description": "Legal information for the Fateen website.",
+    "image": "/og-fateen.jpg",
+    "indexable": false,
+    "pageType": "legal"
+  }
+]
